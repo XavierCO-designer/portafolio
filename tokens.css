@@ -1,0 +1,44 @@
+@font-face {
+  font-family: "Archivo";
+  font-style: normal;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+  src: url("archivo-latin.woff2") format("woff2");
+}
+:root {
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-xs: 0.8125rem; --text-sm: 0.875rem; --text-md: 1.0625rem; --text-lg: 1.25rem; --text-xl: 1.5625rem; --text-2xl: 1.953rem; --text-3xl: 2.441rem;
+  --text-display-s: clamp(2.25rem, 4vw + 0.5rem, 3.75rem); --text-display: clamp(2.75rem, 5vw + 1rem, 5.5rem);
+  --text-mega: clamp(4.5rem, 21vw, 22rem);
+  --text-row: clamp(2rem, 4.2vw, 4.75rem);
+  --text-section: clamp(2.25rem, 4.5vw + 0.5rem, 5rem); --text-title: clamp(1.25rem, 0.75vw + 0.875rem, 1.625rem); --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.375rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms; --dur-slow: 900ms;
+  --color-error: oklch(62% 0.2 27); --color-success: oklch(70% 0.14 150);
+  --container: 1440px; --gutter: 64px; --gap-columns: 24px; --section-gap-s: 120px; --section-gap: 160px; --section-gap-l: 200px;
+  --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600; --z-cursor: 700; --z-loader: 800;
+
+  /* negro con luz morada: el morado es luz que sale de la pantalla, no un color plano */
+  --color-paper: oklch(8.5% 0.012 300);
+  --color-paper-2: oklch(12.5% 0.02 300);
+  --color-paper-3: oklch(17% 0.03 300);
+  --color-ink: oklch(96.5% 0.008 300);
+  --color-ink-2: oklch(84% 0.02 300);
+  --color-muted: oklch(68% 0.03 300);
+  --color-rule: oklch(28% 0.04 300);
+  --color-accent: oklch(55% 0.26 300);
+  --color-accent-2: oklch(74% 0.19 305);
+  --color-accent-deep: oklch(34% 0.17 298);
+  --color-accent-ink: oklch(99% 0.005 300);
+  --color-focus: oklch(82% 0.15 305);
+  --color-glow: oklch(58% 0.27 298 / 0.55);
+  --color-glow-soft: oklch(52% 0.24 300 / 0.22);
+  --color-shade: oklch(5% 0.01 300 / 0.86);
+
+  --font-display: "Archivo", ui-sans-serif, sans-serif;
+  --font-body: "Archivo", ui-sans-serif, sans-serif;
+  --font-outlier: var(--font-body);
+  --radius-card: 0px; --radius-pill: 999px; --rule-hair: 1px; --shadow-card: none;
+  --tracking-display: -0.035em;
+}
