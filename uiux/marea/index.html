@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAREA, perfumes de costa</title>
+<meta name="description" content="MAREA es una casa ficticia de perfumes de costa. Caso de diseño UI/UX de Xavier.">
+<link rel="canonical" href="https://xavierco-designer.github.io/portafolio/uiux/marea/">
+<link rel="preload" href="fonts/gloock.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Hallmark · shape: inmersión (hero líquido a pantalla completa, selector que tiñe la página, anillo de notas, ritual fijado, muestras, pie con ola) · genre: atmospheric · theme: custom · job: buy · idea: "La página es el líquido: cada perfume cambia el color del agua y lo revuelves con el cursor" · vibe: "agua profunda, sal, vidrio, calma lenta"
+ * paper: oklch(19% 0.035 200) · accent: oklch(80% 0.13 75) · display: Gloock · body: Manrope · hero: shader WebGL de agua que el cursor revuelve · nav: centrada con la marca · footer: palabra gigante cortada por una ola · imagery: none, todo generativo · signature: el selector que vuelve a teñir el agua al elegir perfume
+ * axes: dark/serif/warm-on-cool · posture: minimalismo líquido · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P5 H5 E4 S5 R4 V5 · weakest: E, el anillo de notas puede leerse como adorno; se ancla con la lista real de notas debajo */
+@font-face { font-family: "Gloock"; src: url("fonts/gloock.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Manrope"; src: url("fonts/manrope.woff2") format("woff2"); font-weight: 300 700; font-display: swap; }
+:root {
+  --color-paper: oklch(19% 0.035 200);
+  --color-deep: oklch(14% 0.03 205);
+  --color-ink: oklch(94% 0.02 85);
+  --color-ink-2: oklch(80% 0.025 85);
+  --color-muted: oklch(68% 0.03 190);
+  --color-rule: oklch(94% 0.02 85 / 0.18);
+  --color-accent: oklch(80% 0.13 75);
+  --color-accent-ink: oklch(19% 0.035 200);
+  --color-focus: oklch(85% 0.14 75);
+  --color-glass: oklch(94% 0.02 85 / 0.04);
+  --color-ghost: oklch(94% 0.02 85 / 0.16);
+  /* paletas del agua, una por perfume */
+  --w1a: oklch(30% 0.07 200); --w1b: oklch(55% 0.1 185); --w1c: oklch(82% 0.11 85);
+  --w2a: oklch(28% 0.06 250); --w2b: oklch(52% 0.11 230); --w2c: oklch(85% 0.06 230);
+  --w3a: oklch(30% 0.07 30);  --w3b: oklch(58% 0.13 40);  --w3c: oklch(86% 0.09 70);
+  --w4a: oklch(26% 0.05 150); --w4b: oklch(50% 0.09 140); --w4c: oklch(84% 0.1 110);
+  --font-display: "Gloock", Georgia, serif;
+  --font-body: "Manrope", system-ui, sans-serif;
+  --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 72px; --space-3xl: 128px;
+  --text-sm: 0.875rem; --text-md: 1.0625rem; --text-lg: 1.25rem; --text-xl: 1.75rem;
+  --text-display: clamp(3.25rem, 8.5vw, 8.5rem); --text-section: clamp(2.5rem, 6vw, 5.5rem); --text-mega: clamp(5rem, 24vw, 24rem);
+  --container: 1360px; --gutter: clamp(20px, 4vw, 56px); --radius-pill: 999px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1); --ease-slow: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-short: 220ms; --dur-long: 900ms;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+html { scrollbar-color: var(--color-accent) var(--color-deep); caret-color: var(--color-accent); }
+::selection { background: var(--color-accent); color: var(--color-accent-ink); }
+body { margin: 0; background: var(--color-paper); color: var(--color-ink); font-family: var(--font-body); font-size: var(--text-md); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { margin: 0; font-family: var(--font-display); font-weight: 400; line-height: 0.98; letter-spacing: -0.01em; text-wrap: balance; overflow-wrap: break-word; min-width: 0; }
+p { margin: 0; }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; }
+.container { max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 var(--space-xl); border-radius: var(--radius-pill); border: 1px solid var(--color-ink); background: transparent; font-weight: 600; text-decoration: none; cursor: pointer; position: relative; overflow: hidden; isolation: isolate;
+  transition: color var(--dur-short) var(--ease-out), border-color var(--dur-short), transform var(--dur-short) var(--ease-out); }
+.btn::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--color-ink); border-radius: inherit; transform: translateY(101%); transition: transform 500ms var(--ease-out); }
+.btn:hover { color: var(--color-paper); }
+.btn:hover::before { transform: none; }
+.btn:active { transform: scale(0.97); }
+.btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; transition: none; }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.btn--fill { background: var(--color-accent); color: var(--color-accent-ink); border-color: var(--color-accent); }
+.btn--fill::before { background: var(--color-ink); }
+
+/* nav */
+.nav { position: fixed; inset: 0 0 auto; z-index: 40; mix-blend-mode: difference; }
+.nav__in { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: var(--space-lg) var(--gutter); max-width: var(--container); margin-inline: auto; }
+.nav__links { display: flex; gap: var(--space-lg); list-style: none; margin: 0; padding: 0; }
+.nav a { text-decoration: none; }
+.nav__links a { position: relative; }
+.nav__links a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform var(--dur-short) var(--ease-out); }
+.nav__links a:hover::after { transform: scaleX(1); transform-origin: left; }
+.nav__mark { font-family: var(--font-display); font-size: var(--text-xl); }
+.nav__bag { justify-self: end; background: none; border: 0; cursor: pointer; font-weight: 600; }
+.nav__bag b { display: inline-block; min-width: 1.5em; font-variant-numeric: tabular-nums; }
+.nav__bag.is-bump b { animation: bump 500ms var(--ease-out); }
+@keyframes bump { 40% { transform: translateY(-6px) scale(1.3); } }
+@media (max-width: 44rem) { .nav__links { display: none; } .nav__in { grid-template-columns: 1fr auto; } .nav__mark { justify-self: start; } }
+
+/* hero */
+.hero { position: relative; height: 100svh; min-height: 560px; overflow: hidden; background: var(--color-deep); }
+.hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.hero__fallback { position: absolute; inset: 0; background: var(--w1a); }
+.hero__in { position: relative; height: 100%; display: grid; align-content: end; gap: var(--space-xl); padding-bottom: var(--space-2xl); pointer-events: none; }
+.hero__title { font-size: var(--text-display); max-width: 10ch; }
+.hero__title .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.08em; }
+.hero__title .w > span { display: inline-block; }
+.js .hero__title .w > span { transform: translateY(110%); animation: rise 1.2s var(--ease-out) forwards; }
+@keyframes rise { to { transform: none; } }
+.hero__row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--space-lg); }
+.hero__lead { font-size: var(--text-lg); max-width: 30ch; color: var(--color-ink-2); }
+.hero__row .btn { pointer-events: auto; }
+.hero__hint { position: absolute; right: var(--gutter); top: 50%; writing-mode: vertical-rl; font-size: var(--text-sm); color: var(--color-ink-2); }
+
+/* ring cursor */
+.ring { position: fixed; left: 0; top: 0; width: 0; height: 0; pointer-events: none; z-index: 60; mix-blend-mode: difference; }
+.ring::before { content: ""; position: absolute; width: 48px; height: 48px; left: -24px; top: -24px; border: 1px solid var(--color-ink); border-radius: 50%; transition: transform 300ms var(--ease-out); }
+.ring.is-big::before { transform: scale(2); }
+@media (pointer: coarse) { .ring { display: none; } }
+
+/* secciones */
+.sec { padding-block: var(--space-3xl); border-top: 1px solid var(--color-rule); }
+.sec__head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.6fr); gap: var(--space-xl); align-items: end; margin-bottom: var(--space-2xl); }
+.sec__title { font-size: var(--text-section); }
+.sec__note { color: var(--color-ink-2); max-width: 36ch; }
+@media (max-width: 52rem) { .sec__head { grid-template-columns: minmax(0, 1fr); } .sec { padding-block: var(--space-2xl); } }
+
+/* fragancias */
+.frag { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: var(--space-2xl); align-items: center; }
+.frag__list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--color-rule); }
+.frag__btn { width: 100%; display: grid; grid-template-columns: 2.5rem minmax(0, 1fr) auto; align-items: baseline; gap: var(--space-md); padding: var(--space-lg) 0; background: none; border: 0; border-bottom: 1px solid var(--color-rule); text-align: left; cursor: pointer; color: var(--color-muted);
+  transition: color var(--dur-short), padding var(--dur-short) var(--ease-out); }
+.frag__btn:hover { color: var(--color-ink); }
+.frag__btn[aria-pressed="true"] { color: var(--color-ink); }
+.frag__name { font-family: var(--font-display); font-size: clamp(2rem, 4.5vw, 3.75rem); line-height: 1; transition: transform 500ms var(--ease-out); display: inline-block; }
+.frag__btn[aria-pressed="true"] .frag__name { transform: translateX(var(--space-md)); }
+.frag__price { font-variant-numeric: tabular-nums; }
+.frag__stage { position: relative; display: grid; place-items: center; min-height: 620px; }
+.bwrap { position: relative; width: min(300px, 70%); padding-top: 40px; }
+.bottle { position: relative; width: 100%; aspect-ratio: 3 / 5; border-radius: 160px 160px 28px 28px; border: 1px solid var(--color-ink); overflow: hidden; background: var(--color-glass); backdrop-filter: blur(6px); }
+.bottle__cap { position: absolute; width: 34%; height: 41px; left: 33%; top: 0; border: 1px solid var(--color-ink); border-radius: 8px 8px 0 0; }
+.bottle__liquid { position: absolute; inset: 0; transform: translateY(var(--fill, 38%)); transition: transform 1.4s var(--ease-slow); }
+.bottle__liquid svg { position: absolute; left: 0; top: -22px; width: 200%; height: 30px; animation: wave 4s linear infinite; }
+.bottle__liquid svg path { fill: var(--liq, var(--w1b)); transition: fill 1s; }
+.bottle__body { position: absolute; inset: 6px 0 0; background: var(--liq, var(--w1b)); transition: background-color 1s; }
+@keyframes wave { to { transform: translateX(-50%); } }
+.bottle__label { position: absolute; left: 0; right: 0; bottom: 18%; text-align: center; font-family: var(--font-display); font-size: var(--text-xl); color: var(--color-ink); mix-blend-mode: difference; }
+.frag__desc { position: absolute; left: 0; bottom: 0; max-width: 30ch; color: var(--color-ink-2); }
+.frag__notes { position: absolute; right: 0; top: 0; text-align: right; font-size: var(--text-sm); color: var(--color-muted); }
+@media (max-width: 52rem) { .frag { grid-template-columns: minmax(0, 1fr); } .frag__stage { min-height: 520px; } }
+
+/* anillo de notas */
+.notes { display: grid; place-items: center; min-height: 560px; perspective: 1200px; cursor: grab; touch-action: pan-y; user-select: none; }
+.notes:active { cursor: grabbing; }
+.notes__ring { position: relative; width: 1px; height: 1px; transform-style: preserve-3d; }
+.notes__ring span { position: absolute; left: 0; top: 0; white-space: nowrap; font-family: var(--font-display); font-size: clamp(1.5rem, 3.2vw, 2.75rem); translate: -50% -50%; backface-visibility: hidden; }
+.notes__ring span:nth-child(3n) { color: var(--color-accent); }
+.notes__core { position: absolute; font-size: var(--text-sm); color: var(--color-muted); }
+
+/* ritual fijado */
+.ritual { height: 260vh; position: relative; }
+.ritual__pin { position: sticky; top: 0; height: 100svh; display: grid; place-items: center; overflow: hidden; }
+.ritual__text { font-family: var(--font-display); font-size: clamp(2rem, 5.2vw, 4.75rem); line-height: 1.12; max-width: 18ch; text-align: center; }
+.ritual__text span { color: var(--color-ghost); transition: color 400ms; }
+.ritual__text span.is-on { color: var(--color-ink); }
+.ritual__text span.is-hot { color: var(--color-accent); }
+.ritual__tide { position: absolute; inset: auto 0 0; height: 100%; background: linear-gradient(to top, var(--color-deep), transparent 60%); transform: translateY(calc(100% - var(--tide, 0) * 100%)); z-index: -1; }
+
+/* muestras */
+.kit { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-2xl); align-items: start; }
+.chips { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
+.chip { min-height: 48px; padding: 0 var(--space-lg); border-radius: var(--radius-pill); border: 1px solid var(--color-rule); background: transparent; cursor: pointer; font-weight: 600;
+  transition: background-color var(--dur-short), color var(--dur-short), border-color var(--dur-short), transform var(--dur-short) var(--ease-out); }
+.chip:hover { border-color: var(--color-ink); }
+.chip:active { transform: scale(0.95); }
+.chip[aria-pressed="true"] { background: var(--color-ink); color: var(--color-paper); border-color: var(--color-ink); }
+.chip:disabled { opacity: 0.35; cursor: not-allowed; }
+.chip:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; transition: none; }
+.vials { display: flex; gap: var(--space-lg); margin-block: var(--space-xl); min-height: 160px; align-items: end; }
+.vial { width: 54px; height: 150px; border: 1px solid var(--color-ink); border-radius: 27px 27px 10px 10px; position: relative; overflow: hidden; }
+.vial i { position: absolute; inset: 0; background: var(--liq, transparent); transform: translateY(100%); transition: transform 900ms var(--ease-out); }
+.vial.is-full i { transform: translateY(30%); }
+.kit__price { font-family: var(--font-display); font-size: var(--text-display); line-height: 1; }
+.kit__sum { color: var(--color-ink-2); margin-bottom: var(--space-lg); }
+@media (max-width: 52rem) { .kit { grid-template-columns: minmax(0, 1fr); } }
+
+/* pie */
+.foot { position: relative; overflow: hidden; padding-top: var(--space-2xl); }
+.foot__mega { font-family: var(--font-display); font-size: var(--text-mega); line-height: 0.8; text-align: center; color: var(--color-accent); margin: 0; }
+.foot__wave { position: absolute; left: 0; bottom: 0; width: 200%; height: 46%; animation: wave 9s linear infinite; }
+.foot__wave path { fill: var(--color-deep); }
+.foot__row { position: relative; display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-md); padding: var(--space-lg) var(--gutter); font-size: var(--text-sm); color: var(--color-ink-2); background: var(--color-deep); }
+
+.js [data-in] { opacity: 0; transform: translateY(40px); transition: opacity 1s var(--ease-out), transform 1s var(--ease-out); }
+.js [data-in].is-in { opacity: 1; transform: none; }
+
+/* modo portada: solo el hero, para mostrarse dentro del portafolio */
+.portada, .portada body { height: 100%; overflow: hidden; }
+.portada main > :not(.hero), .portada .foot { display: none; }
+@media (max-width: 44rem) { .portada .hero__hint { display: none; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  .js [data-in] { opacity: 1; transform: none; }
+  .js .hero__title .w > span { transform: none; }
+  .ritual { height: auto; } .ritual__pin { position: static; height: auto; padding-block: var(--space-3xl); } .ritual__text span { color: var(--color-ink); }
+}
+</style>
+<script>document.documentElement.classList.add('js'); if (new URLSearchParams(location.search).has('portada')) { document.documentElement.classList.add('portada'); document.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#"]'); if (a) e.preventDefault(); }, true); }</script>
+</head>
+<body>
+<div class="ring" aria-hidden="true"></div>
+<header class="nav">
+  <div class="nav__in">
+    <ul class="nav__links" role="list">
+      <li><a href="#perfumes">perfumes</a></li>
+      <li><a href="#notas">notas</a></li>
+      <li><a href="#muestras">muestras</a></li>
+    </ul>
+    <a class="nav__mark" href="#top">Marea</a>
+    <button class="nav__bag" type="button" aria-live="polite">Bolsa <b>0</b></button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero__fallback" aria-hidden="true"></div>
+    <canvas aria-hidden="true"></canvas>
+    <div class="hero__in container">
+      <h1 id="hero-title" class="hero__title"><span class="w"><span>Huele</span></span> <span class="w"><span style="animation-delay:120ms">a</span></span> <span class="w"><span style="animation-delay:240ms">orilla.</span></span></h1>
+      <div class="hero__row">
+        <p class="hero__lead">Cuatro perfumes de costa, hechos en lotes pequeños.</p>
+        <a class="btn btn--fill" href="#perfumes">Elegir perfume</a>
+      </div>
+    </div>
+    <p class="hero__hint">revuelve el agua</p>
+  </section>
+
+  <section class="sec" id="perfumes" aria-labelledby="frag-title">
+    <div class="container">
+      <div class="sec__head">
+        <h2 id="frag-title" class="sec__title" data-in>Cuatro mareas</h2>
+        <p class="sec__note" data-in>Elige uno y el agua de toda la página cambia de color.</p>
+      </div>
+      <div class="frag">
+        <ul class="frag__list" role="list">
+          <li><button class="frag__btn" type="button" aria-pressed="true" data-i="1" data-fill="38%" data-notes="sal, alga, piel tibia" data-desc="La primera ola de la mañana, todavía fría."><span>01</span><span class="frag__name">Bajamar</span><span class="frag__price">$64</span></button></li>
+          <li><button class="frag__btn" type="button" aria-pressed="false" data-i="2" data-fill="22%" data-notes="niebla, cedro, lluvia" data-desc="Un muelle a las seis, con niebla y madera mojada."><span>02</span><span class="frag__name">Neblina</span><span class="frag__price">$68</span></button></li>
+          <li><button class="frag__btn" type="button" aria-pressed="false" data-i="3" data-fill="52%" data-notes="ámbar, higo, arena caliente" data-desc="La tarde que no se acaba, arena todavía caliente."><span>03</span><span class="frag__name">Ocaso</span><span class="frag__price">$72</span></button></li>
+          <li><button class="frag__btn" type="button" aria-pressed="false" data-i="4" data-fill="30%" data-notes="manglar, vetiver, lima" data-desc="Raíces en el agua, verde, salado y fresco."><span>04</span><span class="frag__name">Manglar</span><span class="frag__price">$66</span></button></li>
+        </ul>
+        <div class="frag__stage">
+          <p class="frag__notes">sal, alga, piel tibia</p>
+          <div class="bwrap">
+          <span class="bottle__cap" aria-hidden="true"></span>
+          <div class="bottle">
+            <div class="bottle__liquid">
+              <svg viewBox="0 0 1200 30" preserveAspectRatio="none" aria-hidden="true"><path d="M0 15 Q150 0 300 15 T600 15 T900 15 T1200 15 V30 H0Z"/></svg>
+              <div class="bottle__body"></div>
+            </div>
+            <span class="bottle__label">Bajamar</span>
+          </div>
+          </div>
+          <p class="frag__desc">La primera ola de la mañana, todavía fría.</p>
+          <button class="btn btn--fill frag__add" type="button" style="position:absolute; right:0; bottom:0">Añadir a la bolsa</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="notas" aria-labelledby="notes-title">
+    <div class="container">
+      <div class="sec__head">
+        <h2 id="notes-title" class="sec__title" data-in>Las notas</h2>
+        <p class="sec__note" data-in>Arrastra el anillo para girarlo. Son las doce notas de la casa.</p>
+      </div>
+    </div>
+    <div class="notes" aria-label="Anillo giratorio con las doce notas de la casa">
+      <div class="notes__ring">
+        <span>sal</span><span>alga</span><span>ámbar</span><span>cedro</span><span>higo</span><span>niebla</span><span>vetiver</span><span>lima</span><span>arena</span><span>lluvia</span><span>piel tibia</span><span>manglar</span>
+      </div>
+      <p class="notes__core">doce notas</p>
+    </div>
+  </section>
+
+  <section class="ritual" aria-label="El ritual">
+    <div class="ritual__pin">
+      <div class="ritual__tide" aria-hidden="true"></div>
+      <p class="ritual__text">Cada lote se macera seis semanas junto al mar, se filtra a mano y se embotella cuando sube la marea.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="muestras" aria-labelledby="kit-title">
+    <div class="container kit">
+      <div>
+        <h2 id="kit-title" class="sec__title" data-in>Prueba tres</h2>
+        <div class="vials" aria-hidden="true"><span class="vial"><i></i></span><span class="vial"><i></i></span><span class="vial"><i></i></span></div>
+        <p class="kit__price">$18</p>
+      </div>
+      <div>
+        <p class="kit__sum" aria-live="polite">Elige tres muestras de 2 ml. El importe se descuenta del primer frasco.</p>
+        <div class="chips" role="group" aria-label="Muestras">
+          <button class="chip" type="button" aria-pressed="false" data-i="1">Bajamar</button>
+          <button class="chip" type="button" aria-pressed="false" data-i="2">Neblina</button>
+          <button class="chip" type="button" aria-pressed="false" data-i="3">Ocaso</button>
+          <button class="chip" type="button" aria-pressed="false" data-i="4">Manglar</button>
+        </div>
+        <p style="margin-top: var(--space-xl)"><button class="btn btn--fill kit__add" type="button" disabled>Añadir muestras</button></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p class="foot__mega" aria-hidden="true">Marea</p>
+  <svg class="foot__wave" viewBox="0 0 1200 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 Q150 0 300 40 T600 40 T900 40 T1200 40 V100 H0Z"/></svg>
+  <div class="foot__row"><span>MAREA es una marca ficticia.</span><span>Caso de diseño UI/UX por Xavier, 2026.</span><a href="#top">Volver arriba</a></div>
+</footer>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const root = document.documentElement;
+  /* convierte un token oklch a rgb 0..1 usando un lienzo de 1 px */
+  const pc = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+  pc.canvas.width = pc.canvas.height = 1;
+  const rgb = (name) => { pc.clearRect(0, 0, 1, 1); pc.fillStyle = getComputedStyle(root).getPropertyValue(name).trim(); pc.fillRect(0, 0, 1, 1); const d = pc.getImageData(0, 0, 1, 1).data; return [d[0] / 255, d[1] / 255, d[2] / 255]; };
+  const pal = (i) => [rgb(`--w${i}a`), rgb(`--w${i}b`), rgb(`--w${i}c`)];
+
+  /* ---------- cursor anillo ---------- */
+  const ring = $('.ring'); let rx = innerWidth / 2, ry = innerHeight / 2, tx = rx, ty = ry;
+  addEventListener('pointermove', (e) => { tx = e.clientX; ty = e.clientY; }, { passive: true });
+  const ringLoop = () => { rx += (tx - rx) * 0.18; ry += (ty - ry) * 0.18; ring.style.transform = `translate(${rx}px, ${ry}px)`; requestAnimationFrame(ringLoop); };
+  requestAnimationFrame(ringLoop);
+  $$('a, button, .notes').forEach((el) => { el.addEventListener('pointerenter', () => ring.classList.add('is-big')); el.addEventListener('pointerleave', () => ring.classList.remove('is-big')); });
+
+  /* ---------- agua WebGL ---------- */
+  const cv = $('.hero canvas'), gl = cv.getContext('webgl', { antialias: false, premultipliedAlpha: false });
+  let cur = pal(1), target = pal(1);
+  const mouse = { x: 0.5, y: 0.5, sx: 0.5, sy: 0.5, stir: 0 };
+  if (gl) {
+    const vs = 'attribute vec2 p; void main(){ gl_Position = vec4(p,0.,1.); }';
+    const fs = `precision highp float; uniform vec2 r; uniform float t; uniform vec2 m; uniform float s; uniform vec3 a; uniform vec3 b; uniform vec3 c;
+      float h(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7))) * 43758.5453); }
+      float n(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.-2.*f); return mix(mix(h(i),h(i+vec2(1,0)),f.x), mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x), f.y); }
+      float fbm(vec2 p){ float v = 0., w = .5; for(int i=0;i<5;i++){ v += w*n(p); p = p*2.02 + 3.1; w *= .5; } return v; }
+      void main(){ vec2 uv = gl_FragCoord.xy / r; vec2 p = uv * vec2(r.x/r.y, 1.) * 2.2;
+        vec2 mm = m * vec2(r.x/r.y, 1.) * 2.2; float d = length(p - mm);
+        p += (p - mm) * (.35 * s) * exp(-d*d*1.6);
+        vec2 q = vec2(fbm(p + t*.05), fbm(p + vec2(5.2,1.3) - t*.04));
+        vec2 w = vec2(fbm(p + 4.*q + vec2(1.7,9.2) + t*.07), fbm(p + 4.*q + vec2(8.3,2.8) - t*.05));
+        float f = fbm(p + 4.*w);
+        vec3 col = mix(a, b, smoothstep(.2, .8, f));
+        col = mix(col, c, smoothstep(.62, .95, f + length(w)*.18));
+        col += c * .25 * exp(-d*d*4.) * s;
+        float g = h(gl_FragCoord.xy + t) * .04; col += g - .02;
+        col *= 1. - .35 * pow(length(uv - .5), 2.);
+        gl_FragColor = vec4(col, 1.); }`;
+    const sh = (type, src) => { const o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); return o; };
+    const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr); gl.useProgram(pr);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    const U = (n) => gl.getUniformLocation(pr, n), uR = U('r'), uT = U('t'), uM = U('m'), uS = U('s'), uA = U('a'), uB = U('b'), uC = U('c');
+    const size = () => { const k = Math.min(1.5, devicePixelRatio || 1) * 0.6; cv.width = cv.clientWidth * k; cv.height = cv.clientHeight * k; gl.viewport(0, 0, cv.width, cv.height); };
+    size(); addEventListener('resize', size);
+    const hero = $('.hero');
+    hero.addEventListener('pointermove', (e) => { const r = hero.getBoundingClientRect(); const nx = (e.clientX - r.left) / r.width, ny = 1 - (e.clientY - r.top) / r.height; mouse.stir = Math.min(1.6, mouse.stir + Math.hypot(nx - mouse.x, ny - mouse.y) * 6); mouse.x = nx; mouse.y = ny; });
+    let visible = true; new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(hero);
+    const t0 = performance.now();
+    const frame = (now) => {
+      if (visible) {
+        for (let k = 0; k < 3; k++) for (let j = 0; j < 3; j++) cur[k][j] += (target[k][j] - cur[k][j]) * 0.03;
+        mouse.sx += (mouse.x - mouse.sx) * 0.08; mouse.sy += (mouse.y - mouse.sy) * 0.08; mouse.stir *= 0.97;
+        gl.uniform2f(uR, cv.width, cv.height); gl.uniform1f(uT, reduce ? 0 : (now - t0) / 1000); gl.uniform2f(uM, mouse.sx, mouse.sy); gl.uniform1f(uS, mouse.stir);
+        gl.uniform3fv(uA, cur[0]); gl.uniform3fv(uB, cur[1]); gl.uniform3fv(uC, cur[2]);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      }
+      if (!reduce) requestAnimationFrame(frame);
+    };
+    requestAnimationFrame(frame);
+    if (reduce) requestAnimationFrame((n) => { cur = target; frame(n); });
+    $('.hero__fallback').hidden = true;
+  }
+
+  /* ---------- selector de perfumes ---------- */
+  const names = { 1: 'Bajamar', 2: 'Neblina', 3: 'Ocaso', 4: 'Manglar' };
+  let sel = 1;
+  const choose = (b) => {
+    $$('.frag__btn').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    sel = +b.dataset.i; target = pal(sel);
+    root.style.setProperty('--liq', `var(--w${sel}b)`);
+    $('.bottle__liquid').style.setProperty('--fill', b.dataset.fill);
+    $('.bottle__label').textContent = names[sel];
+    $('.frag__notes').textContent = b.dataset.notes;
+    $('.frag__desc').textContent = b.dataset.desc;
+  };
+  $$('.frag__btn').forEach((b) => { b.addEventListener('click', () => choose(b)); b.addEventListener('pointerenter', () => { if (matchMedia('(pointer: fine)').matches) choose(b); }); });
+
+  /* bolsa */
+  let bag = 0; const bagB = $('.nav__bag');
+  const addBag = (n) => { bag += n; $('b', bagB).textContent = bag; bagB.classList.remove('is-bump'); void bagB.offsetWidth; bagB.classList.add('is-bump'); };
+  $('.frag__add').addEventListener('click', () => addBag(1));
+
+  /* ---------- anillo de notas ---------- */
+  const notes = $('.notes'), ringEl = $('.notes__ring'), items = $$('span', ringEl);
+  let ang = 0, vel = reduce ? 0 : 0.15, drag = false, lx = 0;
+  const R = () => Math.min(440, innerWidth * 0.38);
+  const layout = () => { const rad = R(); items.forEach((s, i) => { const a = i / items.length * 360; s.style.transform = `rotateY(${a}deg) translateZ(${rad}px)`; }); };
+  layout(); addEventListener('resize', layout);
+  notes.addEventListener('pointerdown', (e) => { drag = true; lx = e.clientX; notes.setPointerCapture(e.pointerId); });
+  notes.addEventListener('pointermove', (e) => { if (!drag) return; const dx = e.clientX - lx; lx = e.clientX; vel = dx * 0.25; ang += vel; });
+  notes.addEventListener('pointerup', () => { drag = false; });
+  const spin = () => { if (!drag) { vel += ((reduce ? 0 : 0.15) - vel) * 0.02; ang += vel; } ringEl.style.transform = `rotateX(-12deg) rotateY(${ang}deg)`; requestAnimationFrame(spin); };
+  requestAnimationFrame(spin);
+
+  /* ---------- ritual: palabras que se encienden con el scroll ---------- */
+  const rt = $('.ritual__text'); const words = rt.textContent.trim().split(/\s+/);
+  rt.innerHTML = words.map((w) => `<span>${w}</span> `).join('');
+  const ws = $$('span', rt), hot = ['mar,', 'marea.'], sec = $('.ritual'), tide = $('.ritual__tide');
+  const onScroll = () => {
+    const r = sec.getBoundingClientRect(), k = Math.min(1, Math.max(0, -r.top / (r.height - innerHeight)));
+    const n = Math.round(k * ws.length * 1.05);
+    ws.forEach((s, i) => { s.classList.toggle('is-on', i < n); s.classList.toggle('is-hot', i < n && hot.includes(s.textContent)); });
+    tide.style.setProperty('--tide', k);
+  };
+  if (!reduce) { addEventListener('scroll', onScroll, { passive: true }); onScroll(); }
+
+  /* ---------- muestras ---------- */
+  const chips = $$('.chip'), vials = $$('.vial'), addK = $('.kit__add'), sum = $('.kit__sum');
+  const refresh = () => {
+    const on = chips.filter((c) => c.getAttribute('aria-pressed') === 'true');
+    chips.forEach((c) => { c.disabled = on.length >= 3 && c.getAttribute('aria-pressed') !== 'true'; });
+    vials.forEach((v, i) => { const c = on[i]; v.classList.toggle('is-full', !!c); if (c) v.style.setProperty('--liq', `var(--w${c.dataset.i}b)`); });
+    addK.disabled = on.length !== 3;
+    sum.textContent = on.length === 3 ? `Tu kit: ${on.map((c) => c.textContent).join(', ')}.` : `Elige ${3 - on.length} más. El importe se descuenta del primer frasco.`;
+  };
+  chips.forEach((c) => c.addEventListener('click', () => { c.setAttribute('aria-pressed', String(c.getAttribute('aria-pressed') !== 'true')); refresh(); }));
+  addK.addEventListener('click', () => { addBag(1); chips.forEach((c) => c.setAttribute('aria-pressed', 'false')); refresh(); });
+
+  /* entradas */
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
+  $$('[data-in]').forEach((el) => io.observe(el));
+})();
+</script>
+</body>
+</html>
