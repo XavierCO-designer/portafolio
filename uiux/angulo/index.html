@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ÁNGULO, estudio de arquitectura</title>
+<meta name="description" content="ÁNGULO es un estudio ficticio de arquitectura. Caso de diseño UI/UX de Xavier.">
+<link rel="canonical" href="https://xavierco-designer.github.io/portafolio/uiux/angulo/">
+<link rel="preload" href="fonts/michroma.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Hallmark · shape: plano técnico (riel lateral, hero con monolito 3D y retícula que se dobla, proyectos con vista flotante, método que se dibuja, materiales con cortina, encargo) · genre: modern-minimal · theme: custom · job: hire · idea: "Una web que se mide: todo es retícula, cota y volumen que puedes girar" · vibe: "grafito, hormigón, línea fina, verde ácido"
+ * paper: oklch(15% 0.005 120) · accent: oklch(90% 0.21 125) · display: Michroma · body: Hanken Grotesk · hero: monolito de alambre que se gira arrastrando, sobre una retícula de puntos que se curva hacia el cursor · nav: riel vertical fijo con coordenadas · footer: cota gigante · imagery: none, todo generativo · signature: el monolito 3D que el visitante gira
+ * waive 38iii: la palabra «filo.» en verde ácido es la firma de la marca, aparece una sola vez, en el hero
+ * axes: dark/wide-sans/acid · posture: brutalismo técnico · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H5 E5 S4 R4 V5 · weakest: S, el riel lateral roba ancho en tablet; se convierte en barra superior bajo 52rem */
+@font-face { font-family: "Michroma"; src: url("fonts/michroma.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Hanken Grotesk"; src: url("fonts/hanken.woff2") format("woff2"); font-weight: 300 800; font-display: swap; }
+:root {
+  --color-paper: oklch(15% 0.005 120);
+  --color-paper-2: oklch(20% 0.006 120);
+  --color-ink: oklch(93% 0.006 120);
+  --color-ink-2: oklch(78% 0.008 120);
+  --color-muted: oklch(64% 0.01 120);
+  --color-rule: oklch(93% 0.006 120 / 0.16);
+  --color-rule-2: oklch(93% 0.006 120 / 0.4);
+  --color-accent: oklch(90% 0.21 125);
+  --color-accent-ink: oklch(15% 0.005 120);
+  --color-focus: oklch(90% 0.21 125);
+  --color-glow: oklch(90% 0.21 125 / 0.03);
+  --color-fill: oklch(90% 0.21 125 / 0.18);
+  --color-concrete: oklch(62% 0.006 90);
+  --color-wood: oklch(58% 0.08 60);
+  --font-display: "Michroma", system-ui, sans-serif;
+  --font-body: "Hanken Grotesk", system-ui, sans-serif;
+  --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 112px;
+  --text-sm: 0.875rem; --text-md: 1.0625rem; --text-lg: 1.25rem; --text-xl: 1.5rem;
+  --text-display: clamp(2.5rem, 6.2vw, 6rem); --text-section: clamp(1.75rem, 4vw, 3.5rem); --text-mega: clamp(3.5rem, 15vw, 15rem);
+  --container: 1440px; --rail: 88px; --gutter: clamp(20px, 3.5vw, 56px);
+  --ease-out: cubic-bezier(0.19, 1, 0.22, 1); --dur-short: 200ms; --dur-long: 700ms;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+html { scrollbar-color: var(--color-accent) var(--color-paper); caret-color: var(--color-accent); }
+::selection { background: var(--color-accent); color: var(--color-accent-ink); }
+body { margin: 0; background: var(--color-paper); color: var(--color-ink); font-family: var(--font-body); font-size: var(--text-md); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { margin: 0; font-family: var(--font-display); font-weight: 400; line-height: 1.05; letter-spacing: -0.02em; text-wrap: balance; overflow-wrap: break-word; min-width: 0; }
+p { margin: 0; }
+a { color: inherit; }
+button, input { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+
+.btn { display: inline-flex; align-items: center; gap: var(--space-md); min-height: 54px; padding: 0 var(--space-lg); border: 1px solid var(--color-accent); background: var(--color-accent); color: var(--color-accent-ink); font-weight: 700; text-decoration: none; cursor: pointer; clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
+  transition: background-color var(--dur-short), color var(--dur-short), transform var(--dur-short) var(--ease-out); }
+.btn:hover { background: var(--color-paper); color: var(--color-accent); }
+.btn:active { transform: translateY(2px); }
+.btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; transition: none; }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.btn--line { background: transparent; color: var(--color-ink); border-color: var(--color-rule-2); }
+.btn--line:hover { color: var(--color-accent); border-color: var(--color-accent); background: transparent; }
+
+/* riel */
+.rail { position: fixed; inset: 0 auto 0 0; width: var(--rail); z-index: 40; border-right: 1px solid var(--color-rule); background: var(--color-paper); display: grid; grid-template-rows: auto 1fr auto; justify-items: center; padding-block: var(--space-lg); }
+.rail__mark { font-family: var(--font-display); font-size: 1.5rem; text-decoration: none; }
+.rail__links { list-style: none; margin: 0; padding: 0; display: grid; align-content: center; gap: var(--space-xl); }
+.rail__links a { writing-mode: vertical-rl; rotate: 180deg; text-decoration: none; color: var(--color-muted); transition: color var(--dur-short); }
+.rail__links a:hover, .rail__links a[aria-current="true"] { color: var(--color-accent); }
+.rail__coord { writing-mode: vertical-rl; rotate: 180deg; font-size: var(--text-sm); color: var(--color-muted); font-variant-numeric: tabular-nums; }
+.page { padding-left: var(--rail); }
+.wrap { max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
+@media (max-width: 52rem) {
+  .rail { inset: 0 0 auto 0; width: auto; height: 60px; grid-template-rows: none; grid-template-columns: auto 1fr; padding: 0 var(--space-md); border-right: 0; border-bottom: 1px solid var(--color-rule); justify-items: start; align-items: center; }
+  .rail__links { grid-auto-flow: column; justify-self: end; gap: var(--space-md); }
+  .rail__links a { writing-mode: horizontal-tb; rotate: none; }
+  .rail__links li:nth-child(n+3) { display: none; }
+  .rail__coord { display: none; }
+  .page { padding-left: 0; padding-top: 60px; }
+}
+
+/* hero */
+.hero { position: relative; min-height: 100svh; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; border-bottom: 1px solid var(--color-rule); overflow: hidden; }
+.hero__dots { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.hero__copy { position: relative; display: grid; gap: var(--space-xl); padding: var(--space-2xl) var(--gutter); }
+.hero__title { font-size: var(--text-display); }
+.hero__title em { font-style: normal; color: var(--color-accent); }
+.hero__lead { font-size: var(--text-lg); color: var(--color-ink-2); max-width: 32ch; }
+.hero__actions { display: flex; flex-wrap: wrap; gap: var(--space-md); }
+.hero__stage { position: relative; height: min(78svh, 720px); display: grid; place-items: center; perspective: 1400px; cursor: grab; touch-action: pan-y; user-select: none; }
+.hero__stage:active { cursor: grabbing; }
+.mono { position: relative; width: 200px; height: 380px; transform-style: preserve-3d; }
+.mono__f { position: absolute; border: 1px solid var(--color-accent); background: var(--color-glow); }
+.mono__f::after { content: ""; position: absolute; inset: 0; background-image: linear-gradient(var(--color-rule) 1px, transparent 1px), linear-gradient(90deg, var(--color-rule) 1px, transparent 1px); background-size: 25px 25px; }
+.mono__label { position: absolute; bottom: var(--space-lg); right: var(--gutter); font-size: var(--text-sm); color: var(--color-muted); font-variant-numeric: tabular-nums; }
+@media (max-width: 52rem) { .hero { grid-template-columns: minmax(0, 1fr); } .hero__stage { height: 420px; order: -1; } .mono { width: 140px; height: 260px; } }
+
+/* secciones */
+.sec { border-bottom: 1px solid var(--color-rule); padding-block: var(--space-3xl); }
+.sec__head { display: grid; grid-template-columns: 6rem minmax(0, 1fr) minmax(0, 0.8fr); gap: var(--space-lg); align-items: end; margin-bottom: var(--space-2xl); }
+.sec__n { font-family: var(--font-display); color: var(--color-accent); font-size: var(--text-sm); }
+.sec__title { font-size: var(--text-section); }
+.sec__note { color: var(--color-ink-2); max-width: 36ch; }
+@media (max-width: 52rem) { .sec__head { grid-template-columns: minmax(0, 1fr); } .sec { padding-block: var(--space-2xl); } }
+
+/* proyectos */
+.projects { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--color-rule); }
+.proj { display: grid; grid-template-columns: 6rem minmax(0, 1fr) 10rem 6rem; gap: var(--space-lg); align-items: center; padding: var(--space-lg) 0; border-bottom: 1px solid var(--color-rule); text-decoration: none; position: relative; color: var(--color-ink-2); transition: color var(--dur-short); }
+.proj:hover, .proj:focus-visible { color: var(--color-ink); }
+.proj__name { font-family: var(--font-display); font-size: clamp(1.25rem, 2.6vw, 2.25rem); line-height: 1.1; transition: transform 500ms var(--ease-out); }
+.proj:hover .proj__name { transform: translateX(var(--space-lg)); }
+.proj__n, .proj__y { font-variant-numeric: tabular-nums; color: var(--color-muted); }
+.proj__bar { position: absolute; left: 0; bottom: -1px; height: 1px; width: 100%; background: var(--color-accent); transform: scaleX(0); transform-origin: left; transition: transform 600ms var(--ease-out); }
+.proj:hover .proj__bar { transform: scaleX(1); }
+.peek { position: fixed; left: 0; top: 0; width: 320px; aspect-ratio: 4 / 5; pointer-events: none; z-index: 30; clip-path: inset(50% 50% 50% 50%); transition: clip-path 500ms var(--ease-out); border: 1px solid var(--color-accent); }
+.peek.is-on { clip-path: inset(0 0 0 0); }
+.peek canvas { width: 100%; height: 100%; display: block; }
+@media (max-width: 52rem) { .proj { grid-template-columns: 3rem minmax(0, 1fr); } .proj__type, .proj__y { display: none; } .peek { display: none; } }
+
+/* método */
+.method { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: var(--space-2xl); align-items: start; }
+.plan { position: sticky; top: var(--space-2xl); width: 100%; height: auto; }
+.plan path, .plan rect, .plan line, .plan circle { fill: none; stroke: var(--color-ink); stroke-width: 1.2; }
+.plan .acc { stroke: var(--color-accent); stroke-width: 2; }
+.plan text { fill: var(--color-muted); font-family: var(--font-body); font-size: 11px; }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 30vh; padding-block: 10vh 20vh; }
+.step { border-left: 1px solid var(--color-rule-2); padding-left: var(--space-lg); opacity: 0.35; transition: opacity 500ms, border-color 500ms; }
+.step.is-on { opacity: 1; border-color: var(--color-accent); }
+.step h3 { font-size: var(--text-xl); margin-bottom: var(--space-sm); }
+.step p { color: var(--color-ink-2); max-width: 34ch; }
+@media (max-width: 52rem) { .method { grid-template-columns: minmax(0, 1fr); } .plan { position: relative; top: 0; } .steps { gap: var(--space-2xl); padding-block: 0; } }
+
+/* materiales */
+.cmp { position: relative; aspect-ratio: 16 / 7; border: 1px solid var(--color-rule-2); overflow: hidden; touch-action: pan-y; user-select: none; cursor: ew-resize; }
+.cmp canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.cmp__top { clip-path: inset(0 calc(100% - var(--x, 50%)) 0 0); }
+.cmp__line { position: absolute; top: 0; bottom: 0; left: var(--x, 50%); width: 2px; margin-left: -1px; background: var(--color-accent); }
+.cmp__knob { position: absolute; top: 50%; left: 50%; translate: -50% -50%; width: 52px; height: 52px; background: var(--color-accent); color: var(--color-accent-ink); border: 0; display: grid; place-items: center; font-weight: 700; cursor: ew-resize; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+.cmp__knob:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 4px; }
+.cmp__tag { position: absolute; bottom: var(--space-md); padding: var(--space-xs) var(--space-sm); background: var(--color-paper); font-size: var(--text-sm); }
+.cmp__tag--l { left: var(--space-md); } .cmp__tag--r { right: var(--space-md); }
+@media (max-width: 52rem) { .cmp { aspect-ratio: 4 / 3; } }
+
+/* encargo */
+.brief { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-2xl); }
+.brief__group { border: 0; margin: 0 0 var(--space-xl); padding: 0; }
+.brief__group legend { margin-bottom: var(--space-md); color: var(--color-ink-2); }
+.opts { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
+.opt { min-height: 48px; padding: 0 var(--space-lg); border: 1px solid var(--color-rule-2); background: transparent; cursor: pointer; transition: background-color var(--dur-short), color var(--dur-short), border-color var(--dur-short); }
+.opt:hover { border-color: var(--color-ink); }
+.opt[aria-pressed="true"] { background: var(--color-ink); color: var(--color-paper); border-color: var(--color-ink); }
+.opt:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; transition: none; }
+.opt:disabled { opacity: 0.4; cursor: not-allowed; }
+.range { width: 100%; accent-color: var(--color-accent); }
+.brief__out { border: 1px solid var(--color-rule-2); padding: var(--space-xl); display: grid; gap: var(--space-lg); align-content: start; position: relative; }
+.brief__m2 { font-family: var(--font-display); font-size: var(--text-mega); line-height: 0.9; color: var(--color-accent); font-variant-numeric: tabular-nums; }
+.brief__sum { color: var(--color-ink-2); }
+.brief__box { width: 100%; height: 120px; border: 1px dashed var(--color-rule-2); position: relative; }
+.brief__box i { position: absolute; inset: 0; background: var(--color-fill); border: 1px solid var(--color-accent); transform-origin: left bottom; transform: scale(var(--w, 0.3), var(--h, 0.3)); transition: transform 400ms var(--ease-out); }
+@media (max-width: 52rem) { .brief { grid-template-columns: minmax(0, 1fr); } }
+
+/* pie */
+.foot { padding-block: var(--space-2xl) var(--space-lg); overflow: hidden; }
+.foot__mega { font-family: var(--font-display); font-size: var(--text-mega); line-height: 0.9; white-space: nowrap; display: flex; align-items: center; gap: var(--space-lg); }
+.foot__mega::before, .foot__mega::after { content: ""; flex: 1; height: 1px; background: var(--color-accent); min-width: var(--space-xl); }
+.foot__row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-md); margin-top: var(--space-2xl); font-size: var(--text-sm); color: var(--color-muted); }
+
+.js [data-in] { opacity: 0; transform: translateY(30px); transition: opacity 800ms var(--ease-out), transform 800ms var(--ease-out); }
+.js [data-in].is-in { opacity: 1; transform: none; }
+/* modo portada: solo el hero, para mostrarse dentro del portafolio */
+.portada, .portada body { height: 100%; overflow: hidden; }
+.portada main > :not(.hero), .portada .foot, .portada .peek { display: none; }
+@media (max-width: 44rem) { .portada .hero__stage { height: 270px; } .portada .mono { scale: 0.75; } .portada .hero__copy { padding-block: 24px; gap: 16px; } .portada .hero__actions { display: none; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  .js [data-in] { opacity: 1; transform: none; }
+  .step { opacity: 1; }
+}
+</style>
+<script>document.documentElement.classList.add('js'); if (new URLSearchParams(location.search).has('portada')) { document.documentElement.classList.add('portada'); document.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#"]'); if (a) e.preventDefault(); }, true); }</script>
+</head>
+<body>
+<nav class="rail" aria-label="Principal">
+  <a class="rail__mark" href="#top">Á</a>
+  <ul class="rail__links" role="list">
+    <li><a href="#proyectos">proyectos</a></li>
+    <li><a href="#metodo">método</a></li>
+    <li><a href="#materiales">materiales</a></li>
+    <li><a href="#encargo">encargo</a></li>
+  </ul>
+  <span class="rail__coord" aria-hidden="true">x 0000 y 0000</span>
+</nav>
+
+<div class="page">
+<main id="top">
+  <section class="hero" aria-labelledby="hero-title">
+    <canvas class="hero__dots" aria-hidden="true"></canvas>
+    <div class="hero__copy">
+      <h1 id="hero-title" class="hero__title">Espacio con <em>filo.</em></h1>
+      <p class="hero__lead">Arquitectura de volúmenes simples, luz dura y materiales honestos.</p>
+      <div class="hero__actions">
+        <a class="btn" href="#encargo">Encargar un proyecto</a>
+        <a class="btn btn--line" href="#proyectos">Ver obras</a>
+      </div>
+    </div>
+    <div class="hero__stage" aria-label="Volumen 3D que puedes girar arrastrando">
+      <div class="mono"></div>
+      <span class="mono__label">arrastra para girar  0°</span>
+    </div>
+  </section>
+
+  <section class="sec" id="proyectos" aria-labelledby="pr-title">
+    <div class="wrap">
+      <div class="sec__head">
+        <span class="sec__n">01</span>
+        <h2 id="pr-title" class="sec__title" data-in>Obras</h2>
+        <p class="sec__note" data-in>Pasa el cursor por una obra para ver su volumen.</p>
+      </div>
+      <ul class="projects" role="list">
+        <li><a class="proj" href="#encargo" data-seed="3"><span class="proj__n">A-01</span><span class="proj__name">Casa Talud</span><span class="proj__type">vivienda</span><span class="proj__y">2025</span><span class="proj__bar"></span></a></li>
+        <li><a class="proj" href="#encargo" data-seed="7"><span class="proj__n">A-02</span><span class="proj__name">Pabellón Sal</span><span class="proj__type">cultura</span><span class="proj__y">2024</span><span class="proj__bar"></span></a></li>
+        <li><a class="proj" href="#encargo" data-seed="11"><span class="proj__n">A-03</span><span class="proj__name">Torre Umbral</span><span class="proj__type">oficinas</span><span class="proj__y">2024</span><span class="proj__bar"></span></a></li>
+        <li><a class="proj" href="#encargo" data-seed="19"><span class="proj__n">A-04</span><span class="proj__name">Patio Ciego</span><span class="proj__type">vivienda</span><span class="proj__y">2023</span><span class="proj__bar"></span></a></li>
+        <li><a class="proj" href="#encargo" data-seed="23"><span class="proj__n">A-05</span><span class="proj__name">Escuela Cota</span><span class="proj__type">educación</span><span class="proj__y">2022</span><span class="proj__bar"></span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" id="metodo" aria-labelledby="me-title">
+    <div class="wrap">
+      <div class="sec__head">
+        <span class="sec__n">02</span>
+        <h2 id="me-title" class="sec__title" data-in>Método</h2>
+        <p class="sec__note" data-in>Baja despacio: el plano se dibuja contigo.</p>
+      </div>
+      <div class="method">
+        <svg class="plan" viewBox="0 0 600 520" aria-hidden="true">
+          <g data-step="0"><rect x="40" y="40" width="520" height="440"/><line x1="40" y1="500" x2="560" y2="500"/><text x="270" y="515">26.00 m</text></g>
+          <g data-step="1"><line x1="300" y1="40" x2="300" y2="320"/><line x1="40" y1="320" x2="420" y2="320"/><rect x="420" y="320" width="140" height="160"/></g>
+          <g data-step="2"><path d="M120 120 h120 v120 h-120 z"/><circle cx="180" cy="180" r="34"/><path d="M340 90 l160 0 l0 180"/></g>
+          <g data-step="3"><path class="acc" d="M40 480 L300 40 L560 480"/><circle class="acc" cx="300" cy="40" r="6"/></g>
+        </svg>
+        <ol class="steps" role="list">
+          <li class="step"><h3>Lugar</h3><p>Medimos el terreno, el sol y el ruido antes de dibujar una línea.</p></li>
+          <li class="step"><h3>Volumen</h3><p>Partimos el programa en pocas piezas grandes y claras.</p></li>
+          <li class="step"><h3>Vacío</h3><p>Abrimos patios y huecos donde la luz entra mejor.</p></li>
+          <li class="step"><h3>Filo</h3><p>Un solo gesto decide la obra, y todo lo demás calla.</p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="materiales" aria-labelledby="ma-title">
+    <div class="wrap">
+      <div class="sec__head">
+        <span class="sec__n">03</span>
+        <h2 id="ma-title" class="sec__title" data-in>Materiales</h2>
+        <p class="sec__note" data-in>Arrastra el rombo: hormigón visto contra madera quemada.</p>
+      </div>
+      <div class="cmp">
+        <canvas class="cmp__bot" aria-hidden="true"></canvas>
+        <canvas class="cmp__top" aria-hidden="true"></canvas>
+        <span class="cmp__line" aria-hidden="true"></span>
+        <span class="cmp__tag cmp__tag--l">hormigón</span><span class="cmp__tag cmp__tag--r">madera</span>
+        <button class="cmp__knob" type="button" aria-label="Mover la cortina entre materiales con las flechas" style="left: var(--x, 50%)">||</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="encargo" aria-labelledby="en-title">
+    <div class="wrap">
+      <div class="sec__head">
+        <span class="sec__n">04</span>
+        <h2 id="en-title" class="sec__title" data-in>Tu encargo</h2>
+        <p class="sec__note" data-in>Cuéntanos qué quieres levantar. Respondemos con una primera idea.</p>
+      </div>
+      <div class="brief">
+        <div>
+          <fieldset class="brief__group"><legend>Tipo de obra</legend>
+            <div class="opts" data-group="tipo"><button class="opt" type="button" aria-pressed="true">vivienda</button><button class="opt" type="button" aria-pressed="false">oficina</button><button class="opt" type="button" aria-pressed="false">local</button><button class="opt" type="button" aria-pressed="false">cultura</button></div>
+          </fieldset>
+          <fieldset class="brief__group"><legend>Fase</legend>
+            <div class="opts" data-group="fase"><button class="opt" type="button" aria-pressed="true">solo idea</button><button class="opt" type="button" aria-pressed="false">tengo terreno</button><button class="opt" type="button" aria-pressed="false">reforma</button></div>
+          </fieldset>
+          <label class="brief__group" style="display:grid; gap: var(--space-sm)">Superficie aproximada<input class="range" type="range" min="40" max="2000" step="10" value="180" aria-label="Superficie en metros cuadrados"></label>
+        </div>
+        <div class="brief__out" aria-live="polite">
+          <p class="brief__m2"><span class="m2">180</span> m²</p>
+          <div class="brief__box" aria-hidden="true"><i></i></div>
+          <p class="brief__sum">Vivienda, solo idea, unos 180 m².</p>
+          <a class="btn" href="#top">Enviar encargo</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot wrap">
+  <p class="foot__mega" aria-hidden="true">ÁNGULO</p>
+  <div class="foot__row"><span>ÁNGULO es una marca ficticia.</span><span>Caso de diseño UI/UX por Xavier, 2026.</span><a href="#top">Volver arriba</a></div>
+</footer>
+</div>
+
+<div class="peek" aria-hidden="true"><canvas width="640" height="800"></canvas></div>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const ACC = css('--color-accent'), INK = css('--color-ink'), MUT = css('--color-muted'), PAP = css('--color-paper-2');
+
+  /* coordenadas del riel */
+  const coord = $('.rail__coord');
+  addEventListener('pointermove', (e) => { coord.textContent = `x ${String(e.clientX).padStart(4, '0')} y ${String(e.clientY + Math.round(scrollY)).padStart(4, '0')}`; }, { passive: true });
+
+  /* ---------- retícula de puntos que se curva ---------- */
+  const cv = $('.hero__dots'), cx = cv.getContext('2d'), hero = $('.hero');
+  let W, H, pts = [], m = { x: -999, y: -999 }, dpr = Math.min(2, devicePixelRatio || 1);
+  const build = () => { W = hero.clientWidth; H = hero.clientHeight; cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0); pts = []; const g = 34; for (let y = g / 2; y < H; y += g) for (let x = g / 2; x < W; x += g) pts.push({ x, y }); };
+  const drawDots = () => {
+    cx.clearRect(0, 0, W, H);
+    for (const p of pts) {
+      const dx = m.x - p.x, dy = m.y - p.y, d = Math.hypot(dx, dy), R = 220;
+      let x = p.x, y = p.y, s = 1.2, c = MUT;
+      if (d < R) { const k = 1 - d / R; x += dx * k * 0.35; y += dy * k * 0.35; s = 1.2 + k * 2.6; c = k > 0.55 ? ACC : INK; }
+      cx.fillStyle = c; cx.fillRect(x - s / 2, y - s / 2, s, s);
+    }
+    if (!reduce) requestAnimationFrame(drawDots);
+  };
+  hero.addEventListener('pointermove', (e) => { const r = hero.getBoundingClientRect(); m.x = e.clientX - r.left; m.y = e.clientY - r.top; });
+  hero.addEventListener('pointerleave', () => { m.x = m.y = -999; });
+  build(); drawDots(); addEventListener('resize', build);
+
+  /* ---------- monolito 3D ---------- */
+  const mono = $('.mono'), stage = $('.hero__stage'), lab = $('.mono__label');
+  const box = (w, h, d, ox, oy, oz) => {
+    const faces = [[w, h, 0, 0, d / 2], [w, h, 0, 180, d / 2], [d, h, 0, 90, w / 2], [d, h, 0, -90, w / 2], [w, d, 90, 0, h / 2], [w, d, -90, 0, h / 2]];
+    faces.forEach(([fw, fh, rx, ry, tz]) => { const f = document.createElement('div'); f.className = 'mono__f'; f.style.width = fw + 'px'; f.style.height = fh + 'px'; f.style.left = `calc(50% - ${fw / 2}px)`; f.style.top = `calc(50% - ${fh / 2}px)`;
+      f.style.transform = `translate3d(${ox}px, ${oy}px, ${oz}px) rotateX(${rx}deg) rotateY(${ry}deg) translateZ(${tz}px)`; mono.appendChild(f); });
+  };
+  const sc = innerWidth < 832 ? 0.7 : 1;
+  box(200 * sc, 380 * sc, 200 * sc, 0, 0, 0);
+  box(120 * sc, 120 * sc, 260 * sc, 110 * sc, 130 * sc, 30 * sc);
+  box(80 * sc, 60 * sc, 80 * sc, -60 * sc, -220 * sc, 0);
+  let ry = -28, rx = -14, vy = reduce ? 0 : 0.18, vx = 0, drag = false, lx = 0, ly = 0;
+  stage.addEventListener('pointerdown', (e) => { drag = true; lx = e.clientX; ly = e.clientY; stage.setPointerCapture(e.pointerId); });
+  stage.addEventListener('pointermove', (e) => { if (!drag) return; vy = (e.clientX - lx) * 0.4; vx = -(e.clientY - ly) * 0.3; lx = e.clientX; ly = e.clientY; ry += vy; rx = Math.max(-60, Math.min(30, rx + vx)); });
+  stage.addEventListener('pointerup', () => { drag = false; });
+  const spin = () => { if (!drag) { vy += ((reduce ? 0 : 0.18) - vy) * 0.03; ry += vy; } mono.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`; lab.textContent = `arrastra para girar  ${((ry % 360) + 360) % 360 | 0}°`; requestAnimationFrame(spin); };
+  requestAnimationFrame(spin);
+
+  /* ---------- vista flotante de obras ---------- */
+  const peek = $('.peek'), pc = $('canvas', peek).getContext('2d');
+  const rng = (s) => () => (s = (s * 16807) % 2147483647) / 2147483647;
+  const render = (seed) => {
+    const r = rng(seed * 1000 + 7), Wp = 640, Hp = 800;
+    pc.fillStyle = PAP; pc.fillRect(0, 0, Wp, Hp);
+    pc.strokeStyle = MUT; pc.lineWidth = 1;
+    for (let i = 0; i < 16; i++) { pc.beginPath(); pc.moveTo(i * 40, 0); pc.lineTo(i * 40, Hp); pc.stroke(); }
+    const n = 3 + (r() * 4 | 0);
+    for (let i = 0; i < n; i++) {
+      const w = 120 + r() * 300, h = 120 + r() * 420, x = r() * (Wp - w), y = Hp - h - 80 - r() * 140;
+      pc.fillStyle = i === n - 1 ? ACC : INK; pc.globalAlpha = i === n - 1 ? 1 : 0.12 + r() * 0.5; pc.fillRect(x, y, w, h);
+    }
+    pc.globalAlpha = 1; pc.fillStyle = INK; pc.fillRect(0, Hp - 80, Wp, 2);
+  };
+  let px = 0, py = 0, tx = 0, ty = 0;
+  $$('.proj').forEach((a) => {
+    a.addEventListener('pointerenter', () => { render(+a.dataset.seed); peek.classList.add('is-on'); });
+    a.addEventListener('pointerleave', () => peek.classList.remove('is-on'));
+  });
+  addEventListener('pointermove', (e) => { tx = e.clientX + 40; ty = e.clientY - 200; }, { passive: true });
+  const peekLoop = () => { px += (tx - px) * 0.14; py += (ty - py) * 0.14; peek.style.transform = `translate(${px}px, ${py}px) rotate(${(tx - px) * 0.03}deg)`; requestAnimationFrame(peekLoop); };
+  requestAnimationFrame(peekLoop);
+
+  /* ---------- plano que se dibuja ---------- */
+  const groups = $$('.plan g'), steps = $$('.step');
+  $$('.plan path, .plan rect, .plan line, .plan circle').forEach((el) => { const L = el.getTotalLength ? el.getTotalLength() : 1000; el.style.strokeDasharray = L; el.style.strokeDashoffset = reduce ? 0 : L; el.style.transition = 'stroke-dashoffset 1.6s cubic-bezier(0.19, 1, 0.22, 1)'; });
+  const showStep = (i) => { groups.forEach((g, k) => { if (k <= i) $$('path, rect, line, circle', g).forEach((el) => { el.style.strokeDashoffset = 0; }); }); steps.forEach((s, k) => s.classList.toggle('is-on', k === i)); };
+  const so = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) showStep(steps.indexOf(e.target)); }), { rootMargin: '-45% 0px -45% 0px' });
+  steps.forEach((s) => so.observe(s));
+
+  /* ---------- materiales: cortina ---------- */
+  const cmp = $('.cmp'), [cb, ct] = $$('canvas', cmp), knob = $('.cmp__knob');
+  const tex = (c, kind) => {
+    const w = c.width = cmp.clientWidth, h = c.height = cmp.clientHeight, g = c.getContext('2d');
+    g.fillStyle = css(kind === 'c' ? '--color-concrete' : '--color-wood'); g.fillRect(0, 0, w, h);
+    const r = rng(kind === 'c' ? 5 : 9);
+    if (kind === 'c') {
+      for (let i = 0; i < w * h / 30; i++) { g.fillStyle = r() < 0.5 ? INK : css('--color-paper'); g.globalAlpha = r() * 0.12; g.fillRect(r() * w, r() * h, 1 + r() * 2, 1 + r() * 2); }
+      g.globalAlpha = 0.35; g.strokeStyle = css('--color-paper');
+      for (let x = 0; x < w; x += w / 6) for (let y = 0; y < h; y += h / 3) { g.strokeRect(x, y, w / 6, h / 3); g.beginPath(); g.arc(x + 24, y + 24, 4, 0, 7); g.arc(x + w / 6 - 24, y + 24, 4, 0, 7); g.stroke(); }
+    } else {
+      g.globalAlpha = 0.5;
+      for (let y = 0; y < h; y += 3) { g.strokeStyle = r() < 0.5 ? css('--color-paper') : INK; g.globalAlpha = 0.1 + r() * 0.35; g.beginPath(); g.moveTo(0, y); for (let x = 0; x <= w + 40; x += 40) g.lineTo(x, y + Math.sin(x * 0.01 + y * 0.05) * 4); g.stroke(); }
+      g.globalAlpha = 0.5; g.fillStyle = css('--color-paper');
+      for (let x = 0; x < w; x += 90) g.fillRect(x, 0, 2, h);
+    }
+    g.globalAlpha = 1;
+  };
+  const paintCmp = () => { tex(cb, 'w'); tex(ct, 'c'); };
+  paintCmp(); addEventListener('resize', paintCmp);
+  let pct = 50, cd = false;
+  const setX = (v) => { pct = Math.max(2, Math.min(98, v)); cmp.style.setProperty('--x', pct + '%'); knob.setAttribute('aria-valuenow', Math.round(pct)); };
+  cmp.addEventListener('pointerdown', (e) => { cd = true; cmp.setPointerCapture(e.pointerId); const r = cmp.getBoundingClientRect(); setX((e.clientX - r.left) / r.width * 100); });
+  cmp.addEventListener('pointermove', (e) => { if (!cd) return; const r = cmp.getBoundingClientRect(); setX((e.clientX - r.left) / r.width * 100); });
+  cmp.addEventListener('pointerup', () => { cd = false; });
+  knob.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') { setX(pct - 5); e.preventDefault(); } if (e.key === 'ArrowRight') { setX(pct + 5); e.preventDefault(); } });
+
+  /* ---------- encargo ---------- */
+  const sel = { tipo: 'vivienda', fase: 'solo idea' }, range = $('.range'), m2 = $('.m2'), sum = $('.brief__sum'), boxI = $('.brief__box i');
+  let shown = 180, raf = 0;
+  const upd = () => {
+    const v = +range.value; const s = Math.sqrt(v / 2000);
+    boxI.style.setProperty('--w', 0.2 + s * 0.8); boxI.style.setProperty('--h', 0.2 + s * 0.8);
+    cancelAnimationFrame(raf); const go = () => { shown += (v - shown) * 0.2; if (Math.abs(v - shown) < 1) shown = v; m2.textContent = Math.round(shown); if (shown !== v) raf = requestAnimationFrame(go); }; go();
+    sum.textContent = `${sel.tipo[0].toUpperCase() + sel.tipo.slice(1)}, ${sel.fase}, unos ${v} m².`;
+  };
+  $$('.opts').forEach((g) => $$('.opt', g).forEach((b) => b.addEventListener('click', () => { $$('.opt', g).forEach((x) => x.setAttribute('aria-pressed', String(x === b))); sel[g.dataset.group] = b.textContent; upd(); })));
+  range.addEventListener('input', upd); upd();
+
+  /* riel activo + entradas */
+  const links = $$('.rail__links a');
+  const ao = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) links.forEach((l) => l.setAttribute('aria-current', String(l.getAttribute('href') === '#' + e.target.id))); }), { rootMargin: '-50% 0px -50% 0px' });
+  $$('section[id]').forEach((s) => ao.observe(s));
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
+  $$('[data-in]').forEach((el) => io.observe(el));
+})();
+</script>
+</body>
+</html>
