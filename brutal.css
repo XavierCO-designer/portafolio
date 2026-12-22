@@ -582,3 +582,6 @@ body:has(.mnav:not([hidden])) .nav__in { background: var(--color-paper); }
 @media (min-width: 60.01rem) and (max-width: 75rem) { .sizer { left: auto; right: var(--space-md); } }
 .contact__title { font-size: min(11.4 * var(--vw), 10.5rem); max-width: 100%; }
 :root[lang="en"] .me__fuerte .script { width: 3.4em; }
+
+/* reserva el espacio de los logos mientras se descargan */
+.logos__grid[data-logos] { min-height: calc(120 * var(--vh)); }
